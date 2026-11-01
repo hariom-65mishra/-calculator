@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Advanced Calculator - A premium, modern calculator web app with advanced mathematical operations">
+    <title>Advanced Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="background-gradient"></div>
+
+    <div class="container">
+        <div class="calculator">
+            <!-- Display Section -->
+            <div class="display-container">
+                <div class="previous-display" id="previousDisplay"></div>
+                <div class="current-display" id="currentDisplay">0</div>
+            </div>
+
+            <!-- Button Grid -->
+            <div class="button-grid">
+                <!-- Row 1: Advanced Functions -->
+                <button class="btn btn-function" data-action="sin">sin</button>
+                <button class="btn btn-function" data-action="cos">cos</button>
+                <button class="btn btn-function" data-action="tan">tan</button>
+                <button class="btn btn-function" data-action="log">log</button>
+                <button class="btn btn-function" data-action="ln">ln</button>
+
+                <!-- Row 2: Advanced Functions -->
+                <button class="btn btn-function" data-action="sqrt">√</button>
+                <button class="btn btn-function" data-action="cbrt">∛</button>
+                <button class="btn btn-function" data-action="square">x²</button>
+                <button class="btn btn-function" data-action="cube">x³</button>
+                <button class="btn btn-function" data-action="power">xʸ</button>
+
+                <!-- Row 3: Clear and Basic -->
+                <button class="btn btn-clear" data-action="clear">AC</button>
+                <button class="btn btn-operator" data-action="backspace">⌫</button>
+                <button class="btn btn-operator" data-action="(">(</button>
+                <button class="btn btn-operator" data-action=")">)</button>
+                <button class="btn btn-operator" data-operator="/">÷</button>
+
+                <!-- Row 4: Numbers -->
+                <button class="btn btn-number" data-number="7">7</button>
+                <button class="btn btn-number" data-number="8">8</button>
+                <button class="btn btn-number" data-number="9">9</button>
+                <button class="btn btn-operator" data-operator="*">×</button>
+                <button class="btn btn-operator" data-operator="%">%</button>
+
+                <!-- Row 5: Numbers -->
+                <button class="btn btn-number" data-number="4">4</button>
+                <button class="btn btn-number" data-number="5">5</button>
+                <button class="btn btn-number" data-number="6">6</button>
+                <button class="btn btn-operator" data-operator="-">−</button>
+                <button class="btn btn-function" data-action="pi">π</button>
+
+                <!-- Row 6: Numbers -->
+                <button class="btn btn-number" data-number="1">1</button>
+                <button class="btn btn-number" data-number="2">2</button>
+                <button class="btn btn-number" data-number="3">3</button>
+                <button class="btn btn-operator" data-operator="+">+</button>
+                <button class="btn btn-function" data-action="e">e</button>
+
+                <!-- Row 7: Bottom Row -->
+                <button class="btn btn-number" data-number="0">0</button>
+                <button class="btn btn-number" data-number=".">.</button>
+                <button class="btn btn-number" data-action="ans">Ans</button>
+                <button class="btn btn-equals" data-action="equals">=</button>
+                <button class="btn btn-operator" data-action="negate">±</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

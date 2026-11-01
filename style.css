@@ -1,0 +1,725 @@
+/* ==================== GLOBAL RESET & VARIABLES ==================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Color Palette */
+    --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    --dark-bg: #0f0c29;
+    --dark-secondary: #1a1636;
+    --glass-bg: rgba(255, 255, 255, 0.08);
+    --glass-border: rgba(255, 255, 255, 0.18);
+    --text-primary: #ffffff;
+    --text-secondary: #b8b8d1;
+    --shadow-color: rgba(0, 0, 0, 0.3);
+    --glow-color: rgba(102, 126, 234, 0.4);
+
+    /* Typography */
+    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+
+    /* Spacing */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 3rem;
+
+    /* Border Radius */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --radius-xl: 30px;
+
+    /* Transitions */
+    --transition-fast: 150ms ease;
+    --transition-normal: 300ms ease;
+    --transition-slow: 500ms ease;
+}
+
+/* ==================== BASE STYLES ==================== */
+body {
+    font-family: var(--font-family);
+    background: var(--dark-bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* ==================== BACKGROUND GRADIENT ==================== */
+.background-gradient {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    z-index: -1;
+}
+
+.background-gradient::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background:
+        radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(245, 87, 108, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 40% 90%, rgba(118, 75, 162, 0.15) 0%, transparent 50%);
+    animation: gradientShift 20s ease infinite;
+}
+
+@keyframes gradientShift {
+
+    0%,
+    100% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+
+    33% {
+        transform: translate(-5%, -5%) rotate(120deg);
+    }
+
+    66% {
+        transform: translate(5%, 5%) rotate(240deg);
+    }
+}
+
+/* ==================== CONTAINER ==================== */
+.container {
+    width: 100%;
+    max-width: 500px;
+    padding: var(--spacing-md);
+    z-index: 1;
+}
+
+/* ==================== CALCULATOR ==================== */
+.calculator {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-lg);
+    box-shadow:
+        0 8px 32px 0 rgba(0, 0, 0, 0.37),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+    animation: slideIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ==================== DISPLAY SECTION ==================== */
+.display-container {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.display-container::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(102, 126, 234, 0.05) 0%, transparent 70%);
+    animation: displayGlow 4s ease infinite;
+}
+
+@keyframes displayGlow {
+
+    0%,
+    100% {
+        opacity: 0.5;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+.previous-display {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    font-weight: var(--font-weight-normal);
+    min-height: 24px;
+    margin-bottom: var(--spacing-xs);
+    text-align: right;
+    word-wrap: break-word;
+    opacity: 0.7;
+    position: relative;
+    z-index: 1;
+}
+
+.current-display {
+    color: var(--text-primary);
+    font-size: 2.5rem;
+    font-weight: var(--font-weight-semibold);
+    text-align: right;
+    word-wrap: break-word;
+    word-break: break-all;
+    line-height: 1.2;
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 2px 10px rgba(102, 126, 234, 0.3);
+}
+
+/* ==================== BUTTON GRID ==================== */
+.button-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: var(--spacing-xs);
+}
+
+/* ==================== BUTTONS ==================== */
+.btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    font-family: var(--font-family);
+    font-size: 1.1rem;
+    font-weight: var(--font-weight-medium);
+    padding: 1.2rem 0.5rem;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow:
+        0 4px 15px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    transform: translate(-50%, -50%);
+    transition: width var(--transition-normal), height var(--transition-normal);
+}
+
+.btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 6px 20px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        0 0 20px var(--glow-color);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.btn:active {
+    transform: translateY(0);
+    box-shadow:
+        0 2px 10px rgba(0, 0, 0, 0.2),
+        inset 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.btn span {
+    position: relative;
+    z-index: 1;
+}
+
+/* ==================== BUTTON VARIANTS ==================== */
+.btn-number {
+    background: rgba(255, 255, 255, 0.12);
+    font-weight: var(--font-weight-semibold);
+}
+
+.btn-number:hover {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.btn-operator {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.3), rgba(118, 75, 162, 0.3));
+    font-weight: var(--font-weight-semibold);
+    font-size: 1.3rem;
+}
+
+.btn-operator:hover {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.5), rgba(118, 75, 162, 0.5));
+}
+
+.btn-function {
+    background: linear-gradient(135deg, rgba(240, 147, 251, 0.25), rgba(245, 87, 108, 0.25));
+    font-size: 0.95rem;
+    font-weight: var(--font-weight-medium);
+}
+
+.btn-function:hover {
+    background: linear-gradient(135deg, rgba(240, 147, 251, 0.4), rgba(245, 87, 108, 0.4));
+}
+
+.btn-clear {
+    background: linear-gradient(135deg, rgba(245, 87, 108, 0.4), rgba(240, 80, 80, 0.4));
+    font-weight: var(--font-weight-bold);
+    color: #fff;
+}
+
+.btn-clear:hover {
+    background: linear-gradient(135deg, rgba(245, 87, 108, 0.6), rgba(240, 80, 80, 0.6));
+    box-shadow:
+        0 6px 20px rgba(245, 87, 108, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.btn-equals {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    font-weight: var(--font-weight-bold);
+    font-size: 1.5rem;
+    color: #fff;
+    box-shadow:
+        0 4px 15px rgba(102, 126, 234, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.btn-equals:hover {
+    background: linear-gradient(135deg, #7e92f7, #8b5cbb);
+    box-shadow:
+        0 6px 25px rgba(102, 126, 234, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3),
+        0 0 30px rgba(102, 126, 234, 0.5);
+}
+
+/* ==================== ANIMATIONS ==================== */
+@keyframes buttonPress {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(0.95);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.btn.pressed {
+    animation: buttonPress 0.2s ease;
+}
+
+.btn.error-shake {
+    animation: errorShake 0.5s ease;
+}
+
+@keyframes errorShake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    10%,
+    30%,
+    50%,
+    70%,
+    90% {
+        transform: translateX(-5px);
+    }
+
+    20%,
+    40%,
+    60%,
+    80% {
+        transform: translateX(5px);
+    }
+}
+
+/* ==================== RESPONSIVE DESIGN ==================== */
+
+/* Large Desktop - min-height 700px */
+@media screen and (min-width: 1200px) and (min-height: 700px) {
+    .container {
+        max-width: 550px;
+    }
+
+    .calculator {
+        padding: 2.5rem;
+    }
+
+    .display-container {
+        min-height: 140px;
+        padding: 2rem;
+    }
+
+    .current-display {
+        font-size: 3rem;
+    }
+
+    .previous-display {
+        font-size: 1.2rem;
+    }
+
+    .btn {
+        padding: 1.5rem 0.6rem;
+        font-size: 1.2rem;
+    }
+
+    .btn-function {
+        font-size: 1.05rem;
+    }
+
+    .btn-operator {
+        font-size: 1.4rem;
+    }
+
+    .btn-equals {
+        font-size: 1.8rem;
+    }
+}
+
+/* Desktop - min-height 700px */
+@media screen and (min-width: 769px) and (max-width: 1199px) and (min-height: 700px) {
+    .container {
+        max-width: 520px;
+    }
+
+    .calculator {
+        padding: var(--spacing-lg);
+    }
+
+    .display-container {
+        min-height: 130px;
+    }
+
+    .current-display {
+        font-size: 2.7rem;
+    }
+
+    .btn {
+        padding: 1.3rem 0.5rem;
+        font-size: 1.15rem;
+    }
+}
+
+/* Tablet - min-height 700px */
+@media screen and (min-width: 601px) and (max-width: 768px) and (min-height: 700px) {
+    .container {
+        max-width: 480px;
+    }
+
+    .calculator {
+        padding: var(--spacing-md);
+    }
+
+    .display-container {
+        min-height: 120px;
+    }
+
+    .current-display {
+        font-size: 2.3rem;
+    }
+
+    .btn {
+        padding: 1.1rem 0.4rem;
+        font-size: 1.05rem;
+    }
+
+    .btn-function {
+        font-size: 0.9rem;
+    }
+
+    .btn-operator {
+        font-size: 1.25rem;
+    }
+
+    .btn-equals {
+        font-size: 1.4rem;
+    }
+}
+
+/* Mobile Landscape - min-height 700px */
+@media screen and (max-width: 600px) and (min-height: 700px) {
+    .container {
+        max-width: 100%;
+        padding: var(--spacing-sm);
+    }
+
+    .calculator {
+        padding: var(--spacing-md);
+    }
+
+    .display-container {
+        min-height: 110px;
+    }
+
+    .current-display {
+        font-size: 2.2rem;
+    }
+
+    .btn {
+        padding: 1rem 0.35rem;
+        font-size: 1rem;
+    }
+
+    .btn-function {
+        font-size: 0.88rem;
+    }
+
+    .btn-operator {
+        font-size: 1.2rem;
+    }
+
+    .btn-equals {
+        font-size: 1.35rem;
+    }
+
+    .button-grid {
+        gap: 0.45rem;
+    }
+}
+
+/* Mobile - Standard height */
+@media screen and (max-width: 600px) and (max-height: 699px) {
+    body {
+        overflow-y: auto;
+    }
+
+    .container {
+        max-width: 100%;
+        padding: var(--spacing-sm);
+    }
+
+    .calculator {
+        padding: var(--spacing-md);
+    }
+
+    .display-container {
+        min-height: 90px;
+        padding: 1rem;
+    }
+
+    .current-display {
+        font-size: 1.8rem;
+    }
+
+    .previous-display {
+        font-size: 0.9rem;
+    }
+
+    .btn {
+        padding: 0.9rem 0.3rem;
+        font-size: 0.95rem;
+    }
+
+    .btn-function {
+        font-size: 0.8rem;
+    }
+
+    .btn-operator {
+        font-size: 1.15rem;
+    }
+
+    .btn-equals {
+        font-size: 1.25rem;
+    }
+
+    .button-grid {
+        gap: 0.4rem;
+    }
+}
+
+/* Small Mobile - min-height 700px */
+@media screen and (max-width: 400px) and (min-height: 700px) {
+    .display-container {
+        min-height: 100px;
+    }
+
+    .current-display {
+        font-size: 1.9rem;
+    }
+
+    .previous-display {
+        font-size: 0.85rem;
+    }
+
+    .btn {
+        padding: 0.85rem 0.25rem;
+        font-size: 0.92rem;
+    }
+
+    .btn-function {
+        font-size: 0.78rem;
+    }
+
+    .btn-operator {
+        font-size: 1.1rem;
+    }
+
+    .btn-equals {
+        font-size: 1.2rem;
+    }
+}
+
+/* Small Mobile - Standard height */
+@media screen and (max-width: 400px) and (max-height: 699px) {
+    body {
+        overflow-y: auto;
+    }
+
+    .display-container {
+        min-height: 80px;
+        padding: 0.8rem;
+    }
+
+    .current-display {
+        font-size: 1.5rem;
+    }
+
+    .previous-display {
+        font-size: 0.8rem;
+    }
+
+    .btn {
+        padding: 0.7rem 0.2rem;
+        font-size: 0.85rem;
+    }
+
+    .btn-function {
+        font-size: 0.7rem;
+    }
+
+    .btn-operator {
+        font-size: 1rem;
+    }
+
+    .btn-equals {
+        font-size: 1.1rem;
+    }
+
+    .button-grid {
+        gap: 0.35rem;
+    }
+}
+
+/* Very Short Screens - Force scrollability */
+@media screen and (max-height: 600px) {
+    body {
+        overflow-y: auto;
+        align-items: flex-start;
+        padding: 1rem 0;
+    }
+
+    .container {
+        margin: auto;
+    }
+
+    .display-container {
+        min-height: 70px;
+        padding: 0.7rem;
+    }
+
+    .current-display {
+        font-size: 1.4rem;
+    }
+
+    .previous-display {
+        font-size: 0.75rem;
+        min-height: 18px;
+    }
+
+    .btn {
+        padding: 0.6rem 0.2rem;
+        font-size: 0.8rem;
+    }
+
+    .btn-function {
+        font-size: 0.65rem;
+    }
+
+    .btn-operator {
+        font-size: 0.95rem;
+    }
+
+    .btn-equals {
+        font-size: 1rem;
+    }
+
+    .button-grid {
+        gap: 0.3rem;
+    }
+}
+
+/* ==================== ACCESSIBILITY ==================== */
+.btn:focus {
+    outline: 2px solid rgba(102, 126, 234, 0.6);
+    outline-offset: 2px;
+}
+
+.btn:focus:not(:focus-visible) {
+    outline: none;
+}
+
+/* ==================== UTILITY CLASSES ==================== */
+.hidden {
+    display: none;
+}
+
+.error {
+    color: #f5576c;
+}
+
+/* ==================== LOADING STATE ==================== */
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.loading {
+    animation: pulse 1.5s ease-in-out infinite;
+}
